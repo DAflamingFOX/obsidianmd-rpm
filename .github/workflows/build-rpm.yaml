@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: fedora:41
+      image: fedora:latest
     outputs:
       skip_build: ${{ steps.check_version.outputs.skip_build }}
       version: ${{ steps.check_version.outputs.version }}
@@ -98,7 +98,7 @@ jobs:
           PKG_REL="${{ steps.check_version.outputs.pkg_rel }}"
 
           sed -i "s/^Version:.*/Version:        ${VERSION}/" obsidian.spec
-          sed -i "s/^Release:.*/Release:        ${PKG_REL}%{?dist}/" obsidian.spec
+          sed -i "s/^Release:.*/Release:        ${PKG_REL}/" obsidian.spec
 
           mkdir -p output
           rpmbuild -bb obsidian.spec \

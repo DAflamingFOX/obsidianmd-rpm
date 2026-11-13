@@ -2,7 +2,7 @@
 
 Name:           obsidian
 Version:        1.7.7
-Release:        1%{?dist}
+Release:        1
 Summary:        The free and flexible app for your private thoughts.
 License:        Commercial
 URL:            https://obsidian.md/
